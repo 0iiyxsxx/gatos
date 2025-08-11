@@ -1,0 +1,453 @@
+<html>
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      /* Reset and base */
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+          Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+        color: var(--text);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        user-select: none;
+        overflow-x: hidden;
+        padding: 20px;
+        transition: background 0.3s ease, color 0.3s ease;
+        position: relative;
+        min-height: 100vh;
+      }
+
+      /* Light and Dark mode variables */
+      :root {
+        --bg: #f0f0f5;
+        --text: #1c1c1e;
+        --link: #007aff;
+        --shadow: rgba(0, 0, 0, 0.1);
+        --paw-bg: #5a2a82;
+        --paw-shadow: #3c1a54;
+        --caption: #8e8e93;
+      }
+      body.dark {
+        --bg: #1c1c1e;
+        --text: #f0f0f5;
+        --link: #9b59b6;
+        --shadow: rgba(255, 255, 255, 0.1);
+        --paw-bg: #9b59b6;
+        --paw-shadow: #6d3d86;
+        --caption: #b0b0b5;
+      }
+
+      /* Container */
+      main {
+        max-width: 420px;
+        margin: 30px auto;
+        background: var(--bg);
+        border-radius: 28px;
+        box-shadow:
+          0 10px 15px var(--shadow),
+          0 4px 6px var(--shadow);
+        padding: 24px;
+        position: relative;
+        z-index: 10;
+        width: 100%;
+      }
+
+      /* Title */
+      h1 {
+        font-weight: 700;
+        font-size: 28px;
+        text-align: center;
+        margin-bottom: 30px;
+        color: var(--text);
+        transition: transform 0.3s ease;
+      }
+
+      /* Section headings */
+      h2, h3 {
+        font-weight: 600;
+        transition: transform 0.3s ease;
+        cursor: pointer;
+        color: var(--text);
+      }
+      h2 {
+        font-size: 20px;
+        border-bottom: 1px solid #e5e5ea;
+        padding-bottom: 8px;
+        margin-bottom: 18px;
+      }
+      h3 {
+        font-weight: 500;
+        font-size: 16px;
+        margin-top: 20px;
+        margin-bottom: 10px;
+      }
+
+      /* Paragraph */
+      p {
+        font-size: 15px;
+        line-height: 1.5;
+        color: var(--text);
+        margin-bottom: 16px;
+        transition: transform 0.3s ease;
+        cursor: pointer;
+      }
+
+      /* Links styled iOS */
+      a {
+        color: var(--link);
+        text-decoration: none;
+        transition: transform 0.3s ease;
+        cursor: pointer;
+        word-break: break-word;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+
+      /* Lists */
+      ul, ol {
+        padding-left: 20px;
+        margin: 0;
+        color: var(--text);
+      }
+      li {
+        margin-bottom: 8px;
+        font-size: 15px;
+        transition: transform 0.3s ease;
+        cursor: pointer;
+      }
+
+      /* Figures */
+      figure {
+        margin: 20px 0;
+        text-align: center;
+        transition: transform 0.3s ease;
+        cursor: pointer;
+      }
+      figcaption {
+        font-style: italic;
+        color: var(--caption);
+        font-size: 13px;
+        margin-top: 6px;
+      }
+      img {
+        max-width: 100%;
+        border-radius: 14px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        transition: transform 0.3s ease;
+        height: auto;
+      }
+
+      /* Paw styles */
+      .paw {
+        position: fixed;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 80px;
+        height: 100px;
+        background: var(--paw-bg);
+        border-radius: 50% 50% 40% 40% / 60% 60% 40% 40%;
+        box-shadow: inset -10px -10px 0 var(--paw-shadow);
+        cursor: pointer;
+        z-index: 20;
+        transition: transform 0.3s ease;
+      }
+      .paw.left {
+        left: 12px;
+      }
+      .paw.right {
+        right: 12px;
+        transform: translateY(-50%) rotateY(180deg);
+      }
+      .toe {
+        position: absolute;
+        background: var(--paw-bg);
+        border-radius: 50%;
+        box-shadow: inset -3px -3px 0 var(--paw-shadow);
+      }
+      .toe1 {
+        width: 22px; height: 22px;
+        top: 10px; left: 12px;
+      }
+      .toe2 {
+        width: 18px; height: 18px;
+        top: 5px; left: 35px;
+      }
+      .toe3 {
+        width: 20px; height: 20px;
+        top: 15px; left: 58px;
+      }
+      .toe4 {
+        width: 15px; height: 15px;
+        top: 40px; left: 28px;
+      }
+      .paw:hover {
+        transform: translateY(-50%) scale(1.1);
+      }
+
+      /* Zoom scale on hover for interactive elements */
+      main:hover h1:hover,
+      main:hover h2:hover,
+      main:hover h3:hover,
+      main:hover p:hover,
+      main:hover a:hover,
+      main:hover li:hover,
+      main:hover figure:hover,
+      main:hover img:hover {
+        transform: scale(1.08);
+        z-index: 15;
+      }
+
+      /* Dark/light toggle button */
+      #modeToggle {
+        position: fixed;
+        top: 18px;
+        right: 18px;
+        width: 44px;
+        height: 44px;
+        background: var(--paw-bg);
+        border-radius: 50%;
+        box-shadow: 0 4px 8px var(--paw-shadow);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 100;
+        transition: background 0.3s ease, box-shadow 0.3s ease;
+      }
+      #modeToggle svg {
+        width: 24px;
+        height: 24px;
+        fill: var(--text);
+        transition: fill 0.3s ease;
+      }
+      #modeToggle:hover {
+        transform: scale(1.1);
+      }
+
+      /* Background cats - repeated and subtle */
+      #backgroundCats {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        pointer-events: none;
+        z-index: 0;
+        background-image:
+          url('https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Cat_silhouette.svg/60px-Cat_silhouette.svg.png'),
+          url('https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Cat_silhouette.svg/60px-Cat_silhouette.svg.png'),
+          url('https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Cat_silhouette.svg/60px-Cat_silhouette.svg.png'),
+          url('https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Cat_silhouette.svg/60px-Cat_silhouette.svg.png');
+        background-repeat: repeat;
+        background-position:
+          10% 20%, 70% 10%, 50% 80%, 85% 65%;
+        background-size: 50px 50px;
+        opacity: 0.05;
+        animation: floatCats 20s ease-in-out infinite alternate;
+        filter: var(--bg-cat-filter);
+      }
+
+      body.dark #backgroundCats {
+        filter: brightness(1.2) saturate(1.5) hue-rotate(280deg);
+      }
+
+      @keyframes floatCats {
+        0% {
+          background-position:
+            10% 20%, 70% 10%, 50% 80%, 85% 65%;
+        }
+        100% {
+          background-position:
+            12% 23%, 72% 13%, 48% 82%, 87% 68%;
+        }
+      }
+
+      /* Responsive tweaks */
+      @media (max-width: 480px) {
+        body {
+          padding: 12px;
+        }
+        main {
+          margin: 15px 10px;
+          padding: 18px;
+          border-radius: 20px;
+          box-shadow:
+            0 6px 10px var(--shadow),
+            0 2px 4px var(--shadow);
+        }
+        h1 {
+          font-size: 24px;
+          margin-bottom: 24px;
+        }
+        h2 {
+          font-size: 18px;
+          margin-bottom: 14px;
+        }
+        h3 {
+          font-size: 14px;
+          margin-top: 16px;
+          margin-bottom: 8px;
+        }
+        p, li {
+          font-size: 14px;
+          margin-bottom: 12px;
+        }
+        #modeToggle {
+          width: 38px;
+          height: 38px;
+          top: 12px;
+          right: 12px;
+        }
+        .paw {
+          width: 60px;
+          height: 75px;
+        }
+        .paw.left {
+          left: 6px;
+        }
+        .paw.right {
+          right: 6px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="backgroundCats"></div>
+
+    <div class="paw left" id="leftPaw">
+      <div class="toe toe1"></div>
+      <div class="toe toe2"></div>
+      <div class="toe toe3"></div>
+      <div class="toe toe4"></div>
+    </div>
+    <div class="paw right" id="rightPaw">
+      <div class="toe toe1"></div>
+      <div class="toe toe2"></div>
+      <div class="toe toe3"></div>
+      <div class="toe toe4"></div>
+    </div>
+
+    <div
+      id="modeToggle"
+      title="Toggle light/dark mode"
+      aria-label="Toggle light/dark mode"
+      role="button"
+      tabindex="0"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          d="M12 3a9 9 0 0 0 0 18c4.97 0 9-4.03 9-9a9 9 0 0 0-9-9zm0 16a7 7 0 0 1 0-14 7 7 0 0 1 0 14z"
+        />
+      </svg>
+    </div>
+
+    <main>
+      <h1>CatPhotoApp</h1>
+      <section>
+        <h2>Cat Photos</h2>
+        <p>
+          Everyone loves
+          <a
+            href="https://cdn.freecodecamp.org/curriculum/cat-photo-app/running-cats.jpg"
+            >cute cats</a
+          >
+          online!
+        </p>
+        <p>
+          See more
+          <a target="_blank" href="https://freecatphotoapp.com">cat photos</a> in
+          our gallery.
+        </p>
+        <a href="https://freecatphotoapp.com"
+          ><img
+            src="https://cdn.freecodecamp.org/curriculum/cat-photo-app/relaxing-cat.jpg"
+            alt="A cute orange cat lying on its back."
+        /></a>
+      </section>
+      <section>
+        <h2>Cat Lists</h2>
+        <h3>Things cats love:</h3>
+        <ul>
+          <li>catnip</li>
+          <li>laser pointers</li>
+          <li>lasagna</li>
+        </ul>
+        <figure>
+          <img
+            src="https://cdn.freecodecamp.org/curriculum/cat-photo-app/lasagna.jpg"
+            alt="A slice of lasagna on a plate."
+          />
+          <figcaption>Cats <em>love</em> lasagna.</figcaption>
+        </figure>
+        <h3>Top 3 things cats hate:</h3>
+        <ol>
+          <li>flea treatment</li>
+          <li>thunder</li>
+          <li>other cats</li>
+        </ol>
+        <figure>
+          <img
+            src="https://cdn.freecodecamp.org/curriculum/cat-photo-app/cats.jpg"
+            alt="Five cats looking around a field."
+          />
+          <figcaption>Cats <strong>hate</strong> other cats.</figcaption>
+        </figure>
+      </section>
+    </main>
+
+    <audio
+      id="meowSound"
+      src="https://www.soundjay.com/cat/cat-meow-1.mp3"
+      preload="auto"
+    ></audio>
+
+    <script>
+      const meowSound = document.getElementById("meowSound");
+
+      // Paw meow sounds
+      document.getElementById("leftPaw").addEventListener("click", () => {
+        meowSound.currentTime = 0;
+        meowSound.play();
+      });
+      document.getElementById("rightPaw").addEventListener("click", () => {
+        meowSound.currentTime = 0;
+        meowSound.play();
+      });
+
+      // Dark/light mode toggle
+      const modeToggle = document.getElementById("modeToggle");
+      const body = document.body;
+      modeToggle.addEventListener("click", toggleMode);
+      modeToggle.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          toggleMode();
+        }
+      });
+
+      function toggleMode() {
+        body.classList.toggle("dark");
+        // Update icon: sun/moon
+        if (body.classList.contains("dark")) {
+          modeToggle.innerHTML = `
+            <svg viewBox="0 0 24 24" aria-hidden="true" >
+              <path d="M21 12.79A9 9 0 0 1 12.21 3 7 7 0 1 0 21 12.79z" />
+            </svg>
+          `;
+        } else {
+          modeToggle.innerHTML = `
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3a9 9 0 0 0 0 18c4.97 0 9-4.03 9-9a9 9 0 0 0-9-9zm0 16a7 7 0 0 1 0-14 7 7 0 0 1 0 14z"/>
+            </svg>
+          `;
+        }
+      }
+    </script>
+  </body>
+</html>
